@@ -1,0 +1,16 @@
+<idea-plugin>
+    <id>io.github.vyacheslavkuchumov.local-completion</id>
+    <name>Vyachik's Local Completion</name>
+    <vendor>Vyacheslav Kuchumov</vendor>
+    <description>Optional offline inline code completion from a local llama.cpp server.</description>
+    <depends>com.intellij.modules.platform</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <inline.completion.provider implementation="io.github.vyacheslavkuchumov.completion.LocalProvider"/>
+    </extensions>
+    <actions>
+        <action id="VyachikLocalCompletion.Toggle" class="io.github.vyacheslavkuchumov.completion.ToggleLocalCompletion"
+                text="Local Completion: Enable for This Project" description="Toggle local inline completion for this project until the IDE closes">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
