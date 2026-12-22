@@ -11,7 +11,9 @@
    python3 scripts/autocomplete/serve.py --profile qwen --model /path/to/coder-base.gguf
    ```
 
-3. В этом репозитории на машине с JDK 25 и Gradle 9.2.1: `gradle check buildPlugin`. Загрузки Gradle нужны для **сборки**, не для использования плагина. Затем установи ZIP из `build/distributions/` через **Settings → Plugins → Install Plugin from Disk**. Для sandbox IDE можно использовать `gradle runIde`.
+3. Открой успешный запуск [Build plugin в GitHub Actions](https://github.com/VyacheslavKuchumov/vyachik-local-completion/actions/workflows/build.yml) и скачай артефакт **vyachik-local-completion-plugin**. Распакуй внешний архив, скачанный с GitHub, и установи лежащий внутри ZIP плагина через **Settings → Plugins → ⚙ → Install Plugin from Disk**. JDK и Gradle для этого не нужны.
+
+   Для локальной сборки: JDK 25, Gradle 9.2.1, команда `gradle check buildPlugin`, результат в `build/distributions/`. Для sandbox IDE можно использовать `gradle runIde`.
 4. В нужном проекте включи **Tools → Local Completion: Enable for This Project**. По умолчанию выключено для каждого проекта, переключатель действует только до закрытия проекта/IDE. Для проверки создай новый файл, набери начало функции и подожди. Если подсказка появилась, Tab вставляет текст. Нет подсказки при выключенном или недоступном backend; нет облачного fallback.
 
 ## Границы прототипа

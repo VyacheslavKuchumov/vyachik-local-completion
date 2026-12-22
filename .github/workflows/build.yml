@@ -18,3 +18,8 @@ jobs:
           gradle-version: '9.2.1'
           cache-read-only: true
       - run: gradle --no-daemon check buildPlugin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vyachik-local-completion-plugin
+          path: build/distributions/*.zip
+          if-no-files-found: error
