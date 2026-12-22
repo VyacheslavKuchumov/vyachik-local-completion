@@ -5,7 +5,7 @@
     <description>Optional offline inline code completion from a local llama.cpp server.</description>
     <depends>com.intellij.modules.platform</depends>
     <extensions defaultExtensionNs="com.intellij">
-        <inline.completion.provider implementation="io.github.vyacheslavkuchumov.completion.LocalProvider"/>
+        <inline.completion.provider id="vyachik-local-completion" implementation="io.github.vyacheslavkuchumov.completion.LocalProvider"/>
     </extensions>
     <actions>
         <action id="VyachikLocalCompletion.Toggle" class="io.github.vyacheslavkuchumov.completion.ToggleLocalCompletion"

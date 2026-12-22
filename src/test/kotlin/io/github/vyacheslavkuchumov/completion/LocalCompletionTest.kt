@@ -7,6 +7,7 @@ import java.net.URI
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import javax.xml.parsers.DocumentBuilderFactory
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.channels.Channel
@@ -16,6 +17,19 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class LocalCompletionTest {
+    @Test
+    fun descriptorRegistersMatchingProviderId() {
+        val descriptor = requireNotNull(javaClass.getResourceAsStream("/META-INF/plugin.xml"))
+        val factory = DocumentBuilderFactory.newInstance()
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
+        val nodes = descriptor.use { factory.newDocumentBuilder().parse(it) }
+            .getElementsByTagName("inline.completion.provider")
+        assertEquals(1, nodes.length)
+        val provider = nodes.item(0).attributes
+        assertEquals(LocalProvider().id.id, provider.getNamedItem("id")?.nodeValue)
+        assertEquals(LocalProvider::class.java.name, provider.getNamedItem("implementation")?.nodeValue)
+    }
+
     @Test
     fun boundedContextAndRequest() {
         val raw = "a".repeat(9000) + "b".repeat(5000)
